@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimpleNote — Clean Editorial Blog</title>
+  <meta name="description" content="A clean, readable blog covering web technology, thoughtful design, productivity, and calm living." />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("simplenote_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimpleNote Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SimpleNote</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#featured" class="nav-link">Featured</a>
+        <a href="#articles" class="nav-link">Articles</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Thoughtful Writing, Zero Clutter</p>
+        <h1 class="hero-title">Ideas on web craft, design, and calm focus.</h1>
+        <p class="hero-subtitle">
+          Short, practical articles written to be read comfortably on any screen—no popups, no noise.
+        </p>
+        <div class="hero-search-wrap">
+          <label for="searchInput" class="sr-only">Search articles</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search articles by title, topic, or tag..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search">
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Posts -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Articles</h2>
+          <span class="section-note">Editor's picks</span>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- All Articles with Categories, Tags & Load More -->
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-header articles-header">
+          <div>
+            <h2 class="section-title">All Articles</h2>
+            <p class="results-count" id="resultsCount">Showing 0 articles</p>
+          </div>
+
+          <div class="category-pills" id="categoryFilters" role="tablist" aria-label="Filter by category"></div>
+        </div>
+
+        <!-- Popular Tags Filter Bar -->
+        <div class="tags-bar" aria-label="Filter by tag">
+          <span class="tags-bar-label">Tags:</span>
+          <div class="tag-pills" id="tagFilters"></div>
+          <button type="button" id="resetFiltersBtn" class="reset-filters-btn hidden">
+            Reset filters
+          </button>
+        </div>
+
+        <!-- Blog Cards Grid -->
+        <div class="posts-grid" id="postsGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <h3>No matching articles found</h3>
+          <p>Try a different keyword or clear the active category and tag filters.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Show all articles</button>
+        </div>
+
+        <!-- Load More / Pagination -->
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button type="button" class="btn btn-secondary" id="loadMoreBtn">
+            Load More Articles
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple About Strip -->
+    <section class="section about-strip" id="about">
+      <div class="container about-box">
+        <div>
+          <h2>About SimpleNote</h2>
+          <p>
+            SimpleNote is an independent publication dedicated to clear thinking on software craft, readable design, and sustainable daily habits.
+          </p>
+        </div>
+        <a href="#articles" class="btn btn-primary">Browse Articles</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">SimpleNote</span>
+        </a>
+        <p class="footer-copy">Clean, distraction-free reading on any device.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="index.html?category=Technology#articles">Technology</a></li>
+          <li><a href="index.html?category=Design#articles">Design</a></li>
+          <li><a href="index.html?category=Productivity#articles">Productivity</a></li>
+          <li><a href="index.html?category=Lifestyle#articles">Lifestyle</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#articles">All Articles</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> SimpleNote Blog. Built for clarity and readability.</p>
+    </div>
+  </footer>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

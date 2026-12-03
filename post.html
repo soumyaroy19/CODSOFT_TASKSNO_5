@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article — SimpleNote Blog</title>
+  <meta name="description" content="Read full article on SimpleNote Blog." />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("simplenote_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimpleNote Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SimpleNote</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#featured" class="nav-link">Featured</a>
+        <a href="index.html#articles" class="nav-link">Articles</a>
+        <a href="index.html#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <div class="container">
+      <a href="index.html" class="back-link">&larr; Back to all articles</a>
+
+      <!-- Article Content Container -->
+      <article class="article-container" id="articleContainer"></article>
+
+      <!-- Not Found Fallback -->
+      <div class="empty-state hidden" id="articleNotFound">
+        <h2>Article not found</h2>
+        <p>The article you requested could not be found or may have moved.</p>
+        <a href="index.html" class="btn btn-primary">Return to Homepage</a>
+      </div>
+
+      <!-- Social Sharing -->
+      <section class="share-box" id="shareBox" aria-label="Share this article">
+        <div class="share-info">
+          <h3>Share this article</h3>
+          <p>If you found this helpful, pass it along to a friend or teammate.</p>
+        </div>
+        <div class="share-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="copyLinkBtn">Copy Link</button>
+          <a href="#" class="btn btn-secondary btn-sm" id="shareTwitter" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a href="#" class="btn btn-secondary btn-sm" id="shareLinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="#" class="btn btn-secondary btn-sm" id="shareEmail">Email</a>
+        </div>
+      </section>
+
+      <!-- Comments Section -->
+      <section class="comments-section" id="commentsSection" aria-labelledby="commentsHeading">
+        <h2 id="commentsHeading">Comments (<span id="commentCount">0</span>)</h2>
+
+        <form class="comment-form" id="commentForm">
+          <div class="form-row">
+            <label for="commentAuthor">Name</label>
+            <input type="text" id="commentAuthor" name="author" required maxlength="60" placeholder="Your name" />
+          </div>
+          <div class="form-row">
+            <label for="commentBody">Comment</label>
+            <textarea id="commentBody" name="body" rows="3" required maxlength="600" placeholder="Share a thoughtful comment..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Post Comment</button>
+        </form>
+
+        <div class="comments-list" id="commentsList"></div>
+      </section>
+
+      <!-- Related Articles -->
+      <section class="related-section" id="relatedSection" aria-labelledby="relatedHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="relatedHeading">Related Articles</h2>
+        </div>
+        <div class="posts-grid related-grid" id="relatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">SimpleNote</span>
+        </a>
+        <p class="footer-copy">Clean, distraction-free reading on any device.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="index.html?category=Technology#articles">Technology</a></li>
+          <li><a href="index.html?category=Design#articles">Design</a></li>
+          <li><a href="index.html?category=Productivity#articles">Productivity</a></li>
+          <li><a href="index.html?category=Lifestyle#articles">Lifestyle</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#featured">Featured</a></li>
+          <li><a href="index.html#articles">All Articles</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> SimpleNote Blog. Built for clarity and readability.</p>
+    </div>
+  </footer>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
